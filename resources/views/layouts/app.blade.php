@@ -10,23 +10,32 @@
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4 border-bottom">
         <div class="container">
-            <a class="navbar-brand fw-bold tracking-wide" href="/">SITARIS</a>
+            <a class="navbar-brand fw-bold tracking-wide" href="/dashboard">SITARIS</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto ps-lg-4">
-                    <li class="nav-item"><a class="nav-link" href="/">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/kategori">Kategori</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/barang">Data Barang</a></li>
-                    
-                    <li class="nav-item"><a class="nav-link" href="/supplier">Supplier</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/keuangan">Keuangan</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ Request::is('dashboard') ? 'fw-bold text-white' : '' }}" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ Request::is('kategori*') ? 'fw-bold text-white' : '' }}" href="/kategori">Kategori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ Request::is('barang') || Request::is('barang/*') ? 'fw-bold text-white' : '' }}" href="/barang">Data Barang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ Request::is('supplier*') ? 'fw-bold text-white' : '' }}" href="/supplier">Supplier</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ Request::is('keuangan*') ? 'fw-bold text-white' : '' }}" href="/keuangan">Keuangan</a>
+                    </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Transaksi</a>
+                        <a class="nav-link dropdown-toggle {{ Request::is('barang-masuk*') || Request::is('barang-keluar*') ? 'fw-bold text-white' : '' }}" href="#" role="button" data-bs-toggle="dropdown">Transaksi</a>
                         <ul class="dropdown-menu rounded-0 border mt-0">
-                            <li><a class="dropdown-item py-2" href="/barang-masuk">Barang Masuk</a></li>
-                            <li><a class="dropdown-item py-2" href="/barang-keluar">Barang Keluar</a></li>
+                            <li><a class="dropdown-item py-2 {{ Request::is('barang-masuk*') ? 'fw-bold bg-light' : '' }}" href="/barang-masuk">Barang Masuk</a></li>
+                            <li><a class="dropdown-item py-2 {{ Request::is('barang-keluar*') ? 'fw-bold bg-light' : '' }}" href="/barang-keluar">Barang Keluar</a></li>
                         </ul>
                     </li>
                 </ul>

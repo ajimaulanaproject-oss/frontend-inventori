@@ -8,18 +8,35 @@ use App\Http\Controllers\BarangController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BarangKeluarController;
 use App\Http\Middleware\CekLogin;
-
-// ---> INI DIA POSISI YANG BENAR UNTUK "USE" <---
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\KeuanganController;
 
-// 1. Rute yang TIDAK DIKUNCI (Bisa diakses siapa saja)
+// ==========================================
+// 1. RUTE PENGATUR LALU LINTAS (Di Luar Penjaga)
+// ==========================================
+Route::get('/', function () {
+    // Jika pengguna sudah login, langsung persilakan masuk ke Dashboard
+    if (session()->has('api_token')) {
+        return redirect('/dashboard');
+    }
+    
+    // Jika belum login, arahkan ke halaman login secara DIAM-DIAM (tanpa pesan error)
+    return redirect('/login');
+});
+
+// ==========================================
+// 2. RUTE LOGIN (Di Luar Penjaga)
+// ==========================================
 Route::get('/login', [AuthController::class, 'index']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// 2. Rute yang DIKUNCI (Wajib Login)
+// ==========================================
+// 3. RUTE YANG DIKUNCI (Wajib Login / Di Dalam Penjaga)
+// ==========================================
 Route::middleware([CekLogin::class])->group(function () {
-    Route::get('/', [DashboardController::class, 'index']); // Halaman Utama Dashboard
+    
+    // Halaman Utama Dashboard (Sekarang dipindah ke /dashboard)
+    Route::get('/dashboard', [DashboardController::class, 'index']); 
     
     // ==========================================
     // RUTE KATEGORI
